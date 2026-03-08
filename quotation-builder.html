@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interior Factory Quotation Builder Pro - Simple Template</title>
+  <style>
+    *{box-sizing:border-box}
+    :root{
+      --dark:#0f172a;
+      --soft:#f4f6fb;
+      --line:#d9e0ea;
+      --muted:#55606d;
+      --card:#ffffff;
+      --accent:#0d1b3d;
+      --light:#f8fafc;
+    }
+    body{margin:0;font-family:Arial,sans-serif;background:var(--soft);color:#111}
+    .wrap{max-width:1600px;margin:auto;padding:20px}
+    .card{background:#fff;border:1px solid #e7e7e7;border-radius:18px;padding:18px;box-shadow:0 10px 28px rgba(0,0,0,.05)}
+    h1,h2,h3,p{margin-top:0}
+    .top-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;margin-bottom:18px}
+    .meta-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+    .admin-grid{display:grid;grid-template-columns:420px 1fr;gap:18px;margin-bottom:18px}
+    .form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}
+    input,textarea,select{width:100%;padding:12px;border:1px solid #d9d9d9;border-radius:12px;background:#fff;font-size:14px}
+    textarea{min-height:88px;resize:vertical}
+    .brand-box{display:flex;align-items:center;justify-content:center;min-height:180px;border:2px dashed #d9d9d9;border-radius:18px;background:#fbfcfe;color:#666;text-align:center;padding:16px;overflow:hidden}
+    .brand-box img{max-width:100%;max-height:160px;display:none;object-fit:contain}
+    .brand-controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+    .hidden-file{display:none}
+    .table-wrap{overflow:auto}
+    table{width:100%;border-collapse:collapse;background:#fff;min-width:1950px}
+    th,td{padding:8px;border-bottom:1px solid #e6e6e6;text-align:center;font-size:13px;vertical-align:middle}
+    th{background:var(--dark);color:#fff;position:sticky;top:0;z-index:1}
+    .item-cell{min-width:250px;text-align:left}
+    .item-wrap{display:flex;gap:8px;align-items:center}
+    .mini-input{min-width:90px}
+    .mini-select{min-width:110px}
+    .voice-btn{background:#edf7ff;color:#0b5aa6;padding:9px 10px;border-radius:10px;font-size:12px;white-space:nowrap;border:none;cursor:pointer}
+    .btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+    button{padding:10px 16px;border:none;background:var(--dark);color:#fff;border-radius:10px;cursor:pointer;font-weight:700}
+    .secondary{background:#eef2f7;color:#111}
+    .danger{background:#ffe8e8;color:#9a1f1f}
+    .success{background:#e9fff1;color:#116437}
+    .summary-grid{display:grid;grid-template-columns:1fr 460px;gap:18px;margin-top:18px}
+    .summary-box .line,.summary-box .total{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px dashed #ececec}
+    .summary-box .total{font-size:22px;font-weight:700;border-bottom:none;padding-top:16px;color:var(--dark)}
+    .note,.voice-status,.hint,.muted{font-size:12px;color:var(--muted);margin-top:8px}
+    .admin-table{min-width:100%;margin-top:14px}
+    .admin-table th{position:static}
+    .pill{display:inline-block;padding:6px 10px;border-radius:999px;background:#eef2f7;font-size:12px;font-weight:700}
+    .export-panel{display:none;margin-top:24px}
+    .export-panel.show{display:block}
+    .preview-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin-bottom:14px}
+
+    .print-page{
+      max-width:1180px;
+      margin:0 auto;
+      background:#fff;
+      position:relative;
+      border-radius:16px;
+      overflow:hidden;
+      box-shadow:0 12px 30px rgba(0,0,0,.08);
+      border:1px solid #e5e7eb;
+    }
+
+    .watermark{
+      position:absolute;
+      top:50%;
+      left:50%;
+      transform:translate(-50%,-50%) rotate(-28deg);
+      font-size:72px;
+      font-weight:800;
+      letter-spacing:3px;
+      color:#0d1b3d;
+      opacity:.04;
+      white-space:nowrap;
+      pointer-events:none;
+    }
+
+    .simple-header{
+      border-bottom:2px solid #e5e7eb;
+      padding:28px 34px 22px;
+      display:grid;
+      grid-template-columns:1fr auto;
+      gap:20px;
+      align-items:start;
+      background:#fff;
+    }
+
+    .simple-brand{
+      display:flex;
+      align-items:flex-start;
+      gap:14px;
+    }
+
+    .simple-brand img{
+      max-height:58px;
+      max-width:150px;
+      object-fit:contain;
+      display:none;
+    }
+
+    .simple-company-name{
+      font-size:26px;
+      font-weight:800;
+      color:var(--dark);
+      line-height:1.2;
+    }
+
+    .simple-company-meta{
+      font-size:12px;
+      color:#64748b;
+      margin-top:6px;
+      line-height:1.5;
+    }
+
+    .simple-title-wrap{
+      text-align:right;
+    }
+
+    .simple-title{
+      font-size:38px;
+      font-weight:800;
+      color:var(--dark);
+      letter-spacing:1px;
+      line-height:1;
+    }
+
+    .simple-subtitle{
+      font-size:12px;
+      color:#64748b;
+      margin-top:8px;
+    }
+
+    .invoice-meta{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:22px;
+      padding:24px 34px 10px;
+    }
+
+    .meta-box{
+      border:1px solid #e5e7eb;
+      border-radius:12px;
+      padding:14px 16px;
+      background:#fff;
+    }
+
+    .section-title{
+      font-size:12px;
+      font-weight:800;
+      color:var(--dark);
+      margin-bottom:8px;
+      text-transform:uppercase;
+      letter-spacing:.5px;
+    }
+
+    .highlight-row{
+      display:grid;
+      grid-template-columns:1fr 1fr 1fr;
+      padding:0 34px;
+      margin-top:12px;
+      gap:12px;
+    }
+
+    .highlight-box{
+      padding:14px 16px;
+      text-align:center;
+      font-weight:700;
+      border:1px solid #e5e7eb;
+      border-radius:12px;
+      background:#f8fafc;
+      color:#111827;
+    }
+
+    .highlight-box small{
+      display:block;
+      font-size:12px;
+      font-weight:700;
+      opacity:.85;
+      margin-top:4px;
+      color:#475569;
+    }
+
+    .invoice-table-wrap{padding:20px 34px 0}
+    .invoice-table{width:100%;border-collapse:collapse;min-width:0}
+    .invoice-table th,.invoice-table td{border:1px solid #e5e7eb;padding:10px 8px;font-size:12px;text-align:center}
+    .invoice-table th{background:var(--dark);color:#fff}
+    .invoice-table td:nth-child(2){text-align:left;line-height:1.5}
+
+    .invoice-bottom{
+      display:grid;
+      grid-template-columns:1fr 340px;
+      gap:24px;
+      padding:18px 34px 34px;
+      align-items:start;
+    }
+
+    .thankyou{
+      font-size:13px;
+      line-height:1.7;
+      color:#334155;
+      border:1px solid #e5e7eb;
+      border-radius:12px;
+      padding:16px;
+      background:#fff;
+    }
+
+    .thankyou .title{
+      font-size:16px;
+      font-weight:800;
+      color:var(--dark);
+      margin-bottom:8px;
+    }
+
+    .signature-block{
+      margin-top:20px;
+    }
+
+    .signature-line{
+      width:220px;
+      border-top:2px solid var(--dark);
+      margin-top:24px;
+      padding-top:8px;
+      font-weight:700;
+      color:#111827;
+    }
+
+    .totals-right{
+      border:1px solid #e5e7eb;
+      border-radius:12px;
+      padding:14px 16px;
+      background:#fff;
+    }
+
+    .totals-right .row{
+      display:flex;
+      justify-content:space-between;
+      padding:7px 0;
+      font-size:13px;
+      border-bottom:1px dashed #e5e7eb;
+      gap:12px;
+    }
+
+    .totals-right .row:last-of-type{
+      border-bottom:none;
+    }
+
+    .totals-right .grand{
+      display:flex;
+      justify-content:space-between;
+      background:var(--dark);
+      color:#fff;
+      padding:12px 14px;
+      margin-top:12px;
+      font-weight:800;
+      border-radius:10px;
+      font-size:15px;
+    }
+
+    @media print{
+      body{background:#fff}
+      .wrap,.admin-card{display:none !important}
+      .export-panel{display:block !important;margin-top:0 !important}
+      .preview-actions{display:none !important}
+      .print-page{
+        box-shadow:none;
+        border-radius:0;
+        max-width:none;
+        border:none;
+      }
+      @page{size:A4 landscape;margin:8mm}
+    }
+
+    @media (max-width:1100px){
+      .top-grid,.admin-grid,.summary-grid,.invoice-meta,.invoice-bottom,.simple-header{grid-template-columns:1fr}
+      .meta-grid{grid-template-columns:1fr 1fr}
+      .simple-title-wrap{text-align:left}
+    }
+
+    @media (max-width:640px){
+      .meta-grid,.form-grid{grid-template-columns:1fr}
+      .invoice-table-wrap,.invoice-bottom,.invoice-meta,.simple-header{padding-left:18px;padding-right:18px}
+      .simple-title{font-size:30px}
+      .highlight-row{grid-template-columns:1fr}
+      .watermark{font-size:42px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Interior Factory Quotation Builder Pro</h1>
+    <p>Is version me quotation builder ke saath admin product master panel bhi hai. User apne fixed products, rates, default units aur sizes save karke baad me 1 click se quotation row me use kar sakta hai. Template simple aur clean rakha gaya hai.</p>
+
+    <div class="admin-grid">
+      <div class="card admin-card">
+        <h3>Admin Product Panel</h3>
+        <div class="form-grid">
+          <div style="grid-column:span 2"><label>Product Name</label><input id="adminName" placeholder="e.g. Action Tesa 16mm board" /></div>
+          <div><label>Category</label><select id="adminCategory"></select></div>
+          <div><label>Billing Mode</label><select id="adminPricingMode"><option value="size">Qty × Size × Rate</option><option value="direct">Qty × Rate</option></select></div>
+          <div><label>Default Qty Unit</label><select id="adminQtyUnit"></select></div>
+          <div><label>Default Size Per Unit</label><input type="number" id="adminPerUnitSize" step="0.01" value="0" /></div>
+          <div><label>Default Size Unit</label><select id="adminSizeUnit"></select></div>
+          <div><label>Default Rate</label><input type="number" id="adminRate" step="0.01" value="0" /></div>
+          <div><label>Default Discount %</label><input type="number" id="adminDiscount" step="0.01" value="0" /></div>
+        </div>
+        <div class="btn-row">
+          <button id="saveProductBtn" type="button">Save Product</button>
+          <button class="secondary" id="resetAdminBtn" type="button">Reset Form</button>
+          <button class="secondary" id="loadDemoProductsBtn" type="button">Load Demo Products</button>
+        </div>
+        <div class="note">Ye product list browser local storage me save hogi. Har user apni company ke common products pehle se ready rakh sakta hai.</div>
+      </div>
+
+      <div class="card admin-card">
+        <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap">
+          <div>
+            <h3 style="margin-bottom:6px">Saved Product Library</h3>
+            <div class="muted">Saved products se row me auto fill ho jayega: category, unit, size, rate, discount, pricing mode.</div>
+          </div>
+          <div class="pill" id="productCountPill">0 products saved</div>
+        </div>
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Product</th>
+                <th>Category</th>
+                <th>Mode</th>
+                <th>Qty Unit</th>
+                <th>Size</th>
+                <th>Rate</th>
+                <th>Disc. %</th>
+                <th>Use</th>
+                <th>Delete</th>
+              </tr>
+            </thead>
+            <tbody id="productLibraryBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="top-grid">
+      <div class="card">
+        <div class="meta-grid">
+          <div><label>Company Name</label><input id="companyName" value="Interior Ki Factory" /></div>
+          <div><label>Client Name</label><input id="clientName" value="Client Name" /></div>
+          <div><label>Project Name</label><input id="projectName" value="100 Sqft Kitchen Cost Only Box" /></div>
+          <div><label>Quotation Date</label><input id="quoteDate" type="date" /></div>
+        </div>
+        <div class="meta-grid" style="margin-top:12px">
+          <div>
+            <label>Template Style</label>
+            <select id="templateStyle">
+              <option value="template-1">Simple Classic</option>
+            </select>
+          </div>
+          <div><label>Quote Prefix</label><input id="quotePrefix" value="Q" /></div>
+          <div><label>Company Phone</label><input id="companyPhone" value="" placeholder="Optional" /></div>
+          <div><label>Company Email</label><input id="companyEmail" value="" placeholder="Optional" /></div>
+        </div>
+        <div style="margin-top:12px"><label>Project Notes</label><textarea id="projectNotes">Admin panel me products save karo, quotation table me use karo. Size mode wale products Qty × Per Unit Size × Discounted Rate se calculate honge. Direct mode wale Qty × Discounted Rate se.</textarea></div>
+      </div>
+
+      <div class="card">
+        <div class="brand-box">
+          <div id="brandPlaceholder"><strong style="display:block;font-size:18px;margin-bottom:8px">Logo Area</strong><div style="font-size:12px;color:#666">Export/PDF me yahi logo top header me dikhega.</div></div>
+          <img id="logoPreview" alt="Company Logo Preview" />
+        </div>
+        <div class="brand-controls">
+          <label class="secondary" style="display:inline-flex;align-items:center;justify-content:center;padding:12px 16px;border-radius:10px;cursor:pointer;margin:0">Upload Logo<input type="file" id="logoUpload" class="hidden-file" accept="image/*" /></label>
+          <button class="secondary" type="button" id="removeLogoBtn">Remove Logo</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>S No.</th>
+            <th>Description</th>
+            <th>Saved Product</th>
+            <th>Category</th>
+            <th>Billing Mode</th>
+            <th>Qty</th>
+            <th>Qty Unit</th>
+            <th>Per Unit Size</th>
+            <th>Size Unit</th>
+            <th>Factor / Size</th>
+            <th>Rate</th>
+            <th>Discount %</th>
+            <th>Discounted Rate</th>
+            <th>Per Qty Rate</th>
+            <th>Amount</th>
+            <th>Remove</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+      <div class="voice-status" id="voiceStatus">Voice typing supported browsers me mic button se description bol kar fill kar sakte ho.</div>
+      <div class="hint">Size mode: Board / sheet jahan ek unit ka size fixed ho. Direct mode: hinge, tape, edge banding, hardware, labour, packing jahan direct qty × rate chalta hai.</div>
+      <div class="btn-row">
+        <button id="addRowBtn">+ Add Row</button>
+        <button class="secondary" id="addSampleBtn" type="button">Load Sample Items</button>
+        <button class="secondary" id="previewBtn" type="button">Preview Export Format</button>
+        <button class="secondary" id="printBtn" type="button">Print / Save PDF</button>
+      </div>
+    </div>
+
+    <div class="summary-grid">
+      <div class="card">
+        <h3>Extra Charges</h3>
+        <div class="meta-grid">
+          <div><label>Transport</label><input type="number" id="transport" value="0" step="0.01" /></div>
+          <div><label>Packing</label><input type="number" id="packing" value="0" step="0.01" /></div>
+          <div><label>Installation</label><input type="number" id="installation" value="0" step="0.01" /></div>
+          <div><label>GST %</label><input type="number" id="gst" value="0" step="0.01" /></div>
+        </div>
+        <div class="meta-grid" style="margin-top:12px">
+          <div><label>Extra Discount</label><input type="number" id="discount" value="0" step="0.01" /></div>
+          <div><label>Discount Type</label><select id="discountType"><option value="flat">Flat Amount</option><option value="percent">Percent %</option></select></div>
+          <div style="grid-column:span 2"><label>Signature Name</label><input id="signatureName" value="Authorized Signature" /></div>
+        </div>
+      </div>
+
+      <div class="card summary-box">
+        <h3>Quotation Summary</h3>
+        <div class="line"><span>Gross Material Total</span><strong id="grossMaterialTotal">₹0</strong></div>
+        <div class="line"><span>Row Discount Total</span><strong id="rowDiscountTotal">₹0</strong></div>
+        <div class="line"><span>Net Material Subtotal</span><strong id="materialSubtotal">₹0</strong></div>
+        <div class="line"><span>Transport</span><strong id="transportVal">₹0</strong></div>
+        <div class="line"><span>Packing</span><strong id="packingVal">₹0</strong></div>
+        <div class="line"><span>Installation</span><strong id="installationVal">₹0</strong></div>
+        <div class="line"><span>Extra Discount</span><strong id="discountVal">₹0</strong></div>
+        <div class="line"><span>GST</span><strong id="gstVal">₹0</strong></div>
+        <div class="total"><span>Grand Total</span><strong id="grandTotal">₹0</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="export-panel" id="exportPanel">
+    <div class="preview-actions wrap" style="padding-top:0">
+      <button class="secondary" id="closePreviewBtn" type="button">Close Preview</button>
+      <button id="insidePrintBtn" type="button">Print / Save PDF</button>
+    </div>
+
+    <div class="print-page">
+      <div class="watermark" id="printWatermark">INTERIOR KI FACTORY</div>
+
+      <div class="simple-header">
+        <div class="simple-brand">
+          <img id="printLogo" alt="Logo" />
+          <div>
+            <div id="printCompanyName" class="simple-company-name">Interior Ki Factory</div>
+            <div class="simple-company-meta" id="printCompanyMeta">Quotation Export</div>
+            <div class="simple-company-meta" id="printCompanyContact"></div>
+          </div>
+        </div>
+        <div class="simple-title-wrap">
+          <div class="simple-title">QUOTATION</div>
+          <div class="simple-subtitle" id="printQuoteDate"></div>
+        </div>
+      </div>
+
+      <div class="invoice-meta">
+        <div class="meta-box">
+          <div class="section-title">Quotation To</div>
+          <div id="printClientName" style="font-weight:700">Client Name</div>
+          <div id="printProjectName" style="margin-top:4px">100 Sqft Kitchen Cost Only Box</div>
+          <div id="printProjectNotes" style="font-size:13px;color:#555;margin-top:8px;line-height:1.6"></div>
+        </div>
+        <div class="meta-box" style="text-align:right">
+          <div class="section-title">Quotation Details</div>
+          <div><strong>Quote No:</strong> <span id="printQuoteNo">Q-1001</span></div>
+          <div style="margin-top:6px"><strong>Project:</strong> <span id="printProjectShort">100 Sqft Kitchen Cost Only Box</span></div>
+          <div style="margin-top:6px"><strong>Amount Due:</strong> <span id="printAmountDue">₹0</span></div>
+        </div>
+      </div>
+
+      <div class="highlight-row">
+        <div class="highlight-box">QUOTE NO<small id="printQuoteNoBox">Q-1001</small></div>
+        <div class="highlight-box">PROJECT<small id="printProjectShortBox">100 Sqft Kitchen Cost Only Box</small></div>
+        <div class="highlight-box">AMOUNT DUE<small id="printAmountDueBox">₹0</small></div>
+      </div>
+
+      <div class="invoice-table-wrap">
+        <table class="invoice-table">
+          <thead>
+            <tr>
+              <th>Sl.</th>
+              <th>Description</th>
+              <th>Qty</th>
+              <th>Unit</th>
+              <th>Factor/Size</th>
+              <th>Rate</th>
+              <th>Disc. %</th>
+              <th>Disc. Rate</th>
+              <th>Per Qty Rate</th>
+              <th>Amount</th>
+            </tr>
+          </thead>
+          <tbody id="invoiceBody"></tbody>
+        </table>
+      </div>
+
+      <div class="invoice-bottom">
+        <div>
+          <div class="thankyou">
+            <div class="title">Thank you for Business</div>
+            <div>This quotation was generated from your quotation builder with product master panel.</div>
+            <div style="margin-top:8px">Saved product presets se quotation banana fast aur repeatable ho jata hai. Har product ka default rate, size aur discount pehle se set kiya ja sakta hai.</div>
+          </div>
+          <div class="signature-block">
+            <div style="font-size:16px;color:#444;margin-bottom:10px">Signature</div>
+            <div class="signature-line" id="printSignatureName">Authorized Signature</div>
+          </div>
+        </div>
+
+        <div class="totals-right">
+          <div class="row"><span>Gross Material :</span><strong id="printGrossMaterial">₹0</strong></div>
+          <div class="row"><span>Row Discount :</span><strong id="printRowDiscount">₹0</strong></div>
+          <div class="row"><span>Net Material :</span><strong id="printSubtotal">₹0</strong></div>
+          <div class="row"><span>Transport :</span><strong id="printTransport">₹0</strong></div>
+          <div class="row"><span>Packing :</span><strong id="printPacking">₹0</strong></div>
+          <div class="row"><span>Installation :</span><strong id="printInstallation">₹0</strong></div>
+          <div class="row"><span>Extra Discount :</span><strong id="printDiscount">₹0</strong></div>
+          <div class="row"><span>GST :</span><strong id="printGst">₹0</strong></div>
+          <div class="grand"><span>Total :</span><span id="printGrandTotal">₹0</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tableBody = document.getElementById('tableBody');
+    const exportPanel = document.getElementById('exportPanel');
+    const productLibraryBody = document.getElementById('productLibraryBody');
+    document.getElementById('quoteDate').value = new Date().toISOString().split('T')[0];
+
+    const qtyUnits = ['Pcs','Nos','Board','Sheet','Set','Pair','Kg','Mtr','Meter','Length','Ft','Inch','Sq Ft'];
+    const sizeUnits = ['Sq Ft','Mtr','Meter','Length','Ft','Inch','Nos','Pcs','Sheet','Board','Kg'];
+    const categoryOptions = ['Board','Laminate','Hardware','Edge Banding','Adhesive','Accessory','Labour','Packing','Factory','Other'];
+    const pricingModes = [
+      {value:'size', label:'Qty × Size × Rate'},
+      {value:'direct', label:'Qty × Rate'}
+    ];
+
+    const defaultProducts = [
+      {id:1,name:'Action Tesa 16mm board',category:'Board',pricingMode:'size',qtyUnit:'Pcs',perUnitSize:32,sizeUnit:'Sq Ft',rate:112,discount:39},
+      {id:2,name:'Action Tesa 5.5mm board',category:'Board',pricingMode:'size',qtyUnit:'Pcs',perUnitSize:32,sizeUnit:'Sq Ft',rate:43,discount:25},
+      {id:3,name:'Shutter laminate 1mm',category:'Laminate',pricingMode:'direct',qtyUnit:'Sheet',perUnitSize:0,sizeUnit:'Sq Ft',rate:1500,discount:20},
+      {id:4,name:'Inner laminate 0.8mm',category:'Laminate',pricingMode:'direct',qtyUnit:'Sheet',perUnitSize:0,sizeUnit:'Sq Ft',rate:800,discount:28},
+      {id:5,name:'Inner laminate 0.92mm',category:'Laminate',pricingMode:'direct',qtyUnit:'Sheet',perUnitSize:0,sizeUnit:'Sq Ft',rate:1000,discount:20},
+      {id:6,name:'Edgebanding (carcase)',category:'Edge Banding',pricingMode:'direct',qtyUnit:'Mtr',perUnitSize:0,sizeUnit:'Mtr',rate:15,discount:0},
+      {id:7,name:'Edgebanding (shutter)',category:'Edge Banding',pricingMode:'direct',qtyUnit:'Mtr',perUnitSize:0,sizeUnit:'Mtr',rate:17.2,discount:0},
+      {id:8,name:'Minifix',category:'Hardware',pricingMode:'direct',qtyUnit:'Pcs',perUnitSize:0,sizeUnit:'Nos',rate:11,discount:0},
+      {id:9,name:'Fevicol',category:'Adhesive',pricingMode:'direct',qtyUnit:'Kg',perUnitSize:0,sizeUnit:'Kg',rate:240,discount:0},
+      {id:10,name:'PVC skirting',category:'Accessory',pricingMode:'direct',qtyUnit:'Length',perUnitSize:0,sizeUnit:'Length',rate:585,discount:0}
+    ];
+
+    let savedProducts = [];
+    let logoDataUrl = '';
+    let quoteNoCache = '';
+
+    const RecognitionClass = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const speechSupported = !!RecognitionClass;
+    const voiceStatus = document.getElementById('voiceStatus');
+    if (!speechSupported) voiceStatus.textContent = 'Is browser me voice typing support nahi mila. Chrome/Edge me zyada achha chalega.';
+
+    function money(v){
+      return '₹' + Number(v || 0).toLocaleString('en-IN', {minimumFractionDigits:0, maximumFractionDigits:2});
+    }
+    function numberFmt(v){
+      return Number(v || 0).toLocaleString('en-IN', {minimumFractionDigits:0, maximumFractionDigits:2});
+    }
+    function makeOptions(list, selected){
+      return list.map(item => `<option value="${item}" ${item===selected?'selected':''}>${item}</option>`).join('');
+    }
+    function makeModeOptions(selected){
+      return pricingModes.map(item => `<option value="${item.value}" ${item.value===selected?'selected':''}>${item.label}</option>`).join('');
+    }
+    function uid(){ return Date.now() + Math.floor(Math.random()*1000); }
+
+    function getQuoteNo(){
+      if(!quoteNoCache){
+        const prefix = (document.getElementById('quotePrefix').value || 'Q').trim() || 'Q';
+        quoteNoCache = prefix + '-' + String(Date.now()).slice(-4);
+      }
+      return quoteNoCache;
+    }
+
+    function resetQuoteNo(){
+      quoteNoCache = '';
+    }
+
+    function seedAdminSelects(){
+      document.getElementById('adminCategory').innerHTML = makeOptions(categoryOptions, 'Board');
+      document.getElementById('adminQtyUnit').innerHTML = makeOptions(qtyUnits, 'Pcs');
+      document.getElementById('adminSizeUnit').innerHTML = makeOptions(sizeUnits, 'Sq Ft');
+    }
+
+    function loadSavedProducts(){
+      const raw = localStorage.getItem('ikf_saved_products');
+      if(raw){
+        try{ savedProducts = JSON.parse(raw) || []; }
+        catch(e){ savedProducts = []; }
+      }
+      if(!savedProducts.length){
+        savedProducts = [...defaultProducts];
+        saveProductsToStorage();
+      }
+      renderProductLibrary();
+    }
+
+    function saveProductsToStorage(){
+      localStorage.setItem('ikf_saved_products', JSON.stringify(savedProducts));
+    }
+
+    function resetAdminForm(){
+      document.getElementById('adminName').value = '';
+      document.getElementById('adminCategory').value = 'Board';
+      document.getElementById('adminPricingMode').value = 'size';
+      document.getElementById('adminQtyUnit').value = 'Pcs';
+      document.getElementById('adminPerUnitSize').value = 0;
+      document.getElementById('adminSizeUnit').value = 'Sq Ft';
+      document.getElementById('adminRate').value = 0;
+      document.getElementById('adminDiscount').value = 0;
+    }
+
+    function saveAdminProduct(){
+      const name = document.getElementById('adminName').value.trim();
+      if(!name){ alert('Product name likhiye.'); return; }
+      const product = {
+        id: uid(),
+        name,
+        category: document.getElementById('adminCategory').value,
+        pricingMode: document.getElementById('adminPricingMode').value,
+        qtyUnit: document.getElementById('adminQtyUnit').value,
+        perUnitSize: Number(document.getElementById('adminPerUnitSize').value || 0),
+        sizeUnit: document.getElementById('adminSizeUnit').value,
+        rate: Number(document.getElementById('adminRate').value || 0),
+        discount: Number(document.getElementById('adminDiscount').value || 0)
+      };
+      savedProducts.unshift(product);
+      saveProductsToStorage();
+      renderProductLibrary();
+      refreshProductDropdowns();
+      resetAdminForm();
+    }
+
+    function loadDemoProducts(){
+      savedProducts = [...defaultProducts];
+      saveProductsToStorage();
+      renderProductLibrary();
+      refreshProductDropdowns();
+    }
+
+    function deleteProduct(id){
+      savedProducts = savedProducts.filter(p => p.id !== id);
+      saveProductsToStorage();
+      renderProductLibrary();
+      refreshProductDropdowns();
+    }
+
+    function renderProductLibrary(){
+      productLibraryBody.innerHTML = '';
+      savedProducts.forEach((product, i) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${i+1}</td>
+          <td style="text-align:left">${product.name}</td>
+          <td>${product.category}</td>
+          <td>${product.pricingMode === 'size' ? 'Size' : 'Direct'}</td>
+          <td>${product.qtyUnit}</td>
+          <td>${product.perUnitSize > 0 ? numberFmt(product.perUnitSize) + ' ' + product.sizeUnit : '-'}</td>
+          <td>${money(product.rate)}</td>
+          <td>${numberFmt(product.discount)}%</td>
+          <td><button class="success" type="button" data-use-id="${product.id}">Use in Row</button></td>
+          <td><button class="danger" type="button" data-delete-id="${product.id}">Delete</button></td>
+        `;
+        productLibraryBody.appendChild(tr);
+      });
+      document.getElementById('productCountPill').textContent = `${savedProducts.length} products saved`;
+
+      Array.from(productLibraryBody.querySelectorAll('[data-delete-id]')).forEach(btn => {
+        btn.addEventListener('click', () => deleteProduct(Number(btn.dataset.deleteId)));
+      });
+      Array.from(productLibraryBody.querySelectorAll('[data-use-id]')).forEach(btn => {
+        btn.addEventListener('click', () => {
+          const product = savedProducts.find(p => p.id === Number(btn.dataset.useId));
+          createRow({
+            description: product.name,
+            selectedProductId: product.id,
+            category: product.category,
+            pricingMode: product.pricingMode,
+            qty: 1,
+            qtyUnit: product.qtyUnit,
+            perUnitSize: product.perUnitSize,
+            sizeUnit: product.sizeUnit,
+            rate: product.rate,
+            discount: product.discount
+          });
+        });
+      });
+    }
+
+    function savedProductOptions(selectedId){
+      return ['<option value="">Select Product</option>']
+        .concat(savedProducts.map(p => `<option value="${p.id}" ${Number(selectedId)===p.id?'selected':''}>${p.name}</option>`))
+        .join('');
+    }
+
+    function createVoiceButton(){
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'voice-btn';
+      b.textContent = '🎤 Voice';
+      if(!speechSupported){ b.disabled = true; b.style.opacity = '.5'; }
+      return b;
+    }
+
+    function createRow(data={}){
+      const row = document.createElement('tr');
+      row.innerHTML = `
+        <td class="sr"></td>
+        <td class="item-cell"><div class="item-wrap"><input class="description" placeholder="e.g. Action Tesa 16mm board" /></div></td>
+        <td><select class="savedProduct mini-select">${savedProductOptions(data.selectedProductId || '')}</select></td>
+        <td><select class="category mini-select">${makeOptions(categoryOptions, data.category || 'Board')}</select></td>
+        <td><select class="pricingMode mini-select">${makeModeOptions(data.pricingMode || 'size')}</select></td>
+        <td><input type="number" class="qty mini-input" step="0.01" value="${data.qty ?? 0}" /></td>
+        <td><select class="qtyUnit mini-select">${makeOptions(qtyUnits, data.qtyUnit || 'Pcs')}</select></td>
+        <td><input type="number" class="perUnitSize mini-input" step="0.01" value="${data.perUnitSize ?? 0}" /></td>
+        <td><select class="sizeUnit mini-select">${makeOptions(sizeUnits, data.sizeUnit || 'Sq Ft')}</select></td>
+        <td><div class="factorSize">0</div><div class="muted factorUnit"></div></td>
+        <td><input type="number" class="rate mini-input" step="0.01" value="${data.rate ?? 0}" /></td>
+        <td><input type="number" class="discount mini-input" step="0.01" value="${data.discount ?? 0}" /></td>
+        <td class="discountedRate">₹0</td>
+        <td class="perQtyRate">₹0</td>
+        <td class="amount">₹0</td>
+        <td><button class="danger removeBtn" type="button">Remove</button></td>
+      `;
+      tableBody.appendChild(row);
+      row.querySelector('.description').value = data.description || '';
+
+      const voiceBtn = createVoiceButton();
+      row.querySelector('.item-wrap').appendChild(voiceBtn);
+
+      row.querySelectorAll('input,select').forEach(el => {
+        el.addEventListener('input', calculate);
+        el.addEventListener('change', calculate);
+      });
+
+      row.querySelector('.savedProduct').addEventListener('change', function(){
+        const product = savedProducts.find(p => p.id === Number(this.value));
+        if(!product) return;
+        row.querySelector('.description').value = product.name;
+        row.querySelector('.category').value = product.category;
+        row.querySelector('.pricingMode').value = product.pricingMode;
+        row.querySelector('.qtyUnit').value = product.qtyUnit;
+        row.querySelector('.perUnitSize').value = product.perUnitSize;
+        row.querySelector('.sizeUnit').value = product.sizeUnit;
+        row.querySelector('.rate').value = product.rate;
+        row.querySelector('.discount').value = product.discount;
+        calculate();
+      });
+
+      row.querySelector('.removeBtn').addEventListener('click', function(){
+        row.remove();
+        refreshSerials();
+        calculate();
+      });
+
+      voiceBtn.addEventListener('click', function(){
+        startVoiceInput(row.querySelector('.description'), voiceBtn);
+      });
+
+      refreshSerials();
+      calculate();
+    }
+
+    function refreshProductDropdowns(){
+      Array.from(tableBody.querySelectorAll('.savedProduct')).forEach(select => {
+        const current = select.value;
+        select.innerHTML = savedProductOptions(current);
+        if(current){ select.value = current; }
+      });
+    }
+
+    function startVoiceInput(targetInput, button){
+      if(!speechSupported) return;
+      const recognition = new RecognitionClass();
+      recognition.lang = 'en-IN';
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+      button.textContent = 'Listening...';
+      voiceStatus.textContent = 'Bolna start karo. Jo bologe wo description me fill ho jayega.';
+      recognition.onresult = function(e){
+        targetInput.value = (e.results[0][0].transcript || '').trim();
+        calculate();
+        voiceStatus.textContent = 'Voice input complete ho gaya.';
+      };
+      recognition.onerror = function(){ voiceStatus.textContent = 'Voice input me issue aaya. Ek baar phir try karo.'; };
+      recognition.onend = function(){ button.textContent = '🎤 Voice'; };
+      recognition.start();
+    }
+
+    function refreshSerials(){
+      Array.from(tableBody.querySelectorAll('tr')).forEach((tr, i) => {
+        tr.querySelector('.sr').textContent = i + 1;
+      });
+    }
+
+    function syncPrintHeader(){
+      const companyName = document.getElementById('companyName').value || 'Interior Ki Factory';
+      const companyPhone = document.getElementById('companyPhone').value || '';
+      const companyEmail = document.getElementById('companyEmail').value || '';
+      const quoteNo = getQuoteNo();
+      const projectName = document.getElementById('projectName').value || 'Project';
+      const contactParts = [companyPhone, companyEmail].filter(Boolean);
+
+      document.getElementById('printCompanyName').textContent = companyName;
+      document.getElementById('printClientName').textContent = document.getElementById('clientName').value || 'Client Name';
+      document.getElementById('printProjectName').textContent = projectName;
+      document.getElementById('printProjectShort').textContent = projectName;
+      document.getElementById('printProjectShortBox').textContent = projectName;
+      document.getElementById('printProjectNotes').textContent = document.getElementById('projectNotes').value || '';
+      document.getElementById('printQuoteDate').textContent = document.getElementById('quoteDate').value || '';
+      document.getElementById('printSignatureName').textContent = document.getElementById('signatureName').value || 'Authorized Signature';
+      document.getElementById('printQuoteNo').textContent = quoteNo;
+      document.getElementById('printQuoteNoBox').textContent = quoteNo;
+      document.getElementById('printWatermark').textContent = companyName.toUpperCase();
+      document.getElementById('printCompanyMeta').textContent = 'Quotation Export';
+      document.getElementById('printCompanyContact').textContent = contactParts.join(' | ');
+
+      const pl = document.getElementById('printLogo');
+      if(logoDataUrl){ pl.src = logoDataUrl; pl.style.display = 'block'; }
+      else { pl.style.display = 'none'; }
+    }
+
+    function calculate(){
+      let grossMaterialTotal = 0;
+      let rowDiscountTotal = 0;
+      let materialSubtotal = 0;
+
+      Array.from(tableBody.querySelectorAll('tr')).forEach(row => {
+        const pricingMode = row.querySelector('.pricingMode').value;
+        const qty = Number(row.querySelector('.qty').value || 0);
+        const perUnitSize = Number(row.querySelector('.perUnitSize').value || 0);
+        const sizeUnit = row.querySelector('.sizeUnit').value || '';
+        const rate = Number(row.querySelector('.rate').value || 0);
+        const discount = Number(row.querySelector('.discount').value || 0);
+
+        const discountedRate = rate - (rate * discount / 100);
+        const useSizeMode = pricingMode === 'size' && perUnitSize > 0;
+        const factorSize = useSizeMode ? qty * perUnitSize : 0;
+        const perQtyRate = useSizeMode ? discountedRate * perUnitSize : discountedRate;
+        const amount = qty * perQtyRate;
+
+        const grossAmount = useSizeMode ? qty * perUnitSize * rate : qty * rate;
+        const discountAmount = grossAmount - amount;
+
+        row.querySelector('.factorSize').textContent = useSizeMode ? numberFmt(factorSize) : '-';
+        row.querySelector('.factorUnit').textContent = useSizeMode ? sizeUnit : '';
+        row.querySelector('.discountedRate').textContent = money(discountedRate);
+        row.querySelector('.perQtyRate').textContent = money(perQtyRate);
+        row.querySelector('.amount').textContent = money(amount);
+
+        grossMaterialTotal += grossAmount;
+        rowDiscountTotal += discountAmount;
+        materialSubtotal += amount;
+      });
+
+      const transport = Number(document.getElementById('transport').value || 0);
+      const packing = Number(document.getElementById('packing').value || 0);
+      const installation = Number(document.getElementById('installation').value || 0);
+      const gst = Number(document.getElementById('gst').value || 0);
+      const discount = Number(document.getElementById('discount').value || 0);
+      const discountType = document.getElementById('discountType').value;
+
+      const beforeDiscount = materialSubtotal + transport + packing + installation;
+      const extraDiscountValue = discountType === 'percent' ? (beforeDiscount * discount / 100) : discount;
+      const taxable = Math.max(beforeDiscount - extraDiscountValue, 0);
+      const gstValue = taxable * gst / 100;
+      const grandTotal = taxable + gstValue;
+
+      document.getElementById('grossMaterialTotal').textContent = money(grossMaterialTotal);
+      document.getElementById('rowDiscountTotal').textContent = '- ' + money(rowDiscountTotal);
+      document.getElementById('materialSubtotal').textContent = money(materialSubtotal);
+      document.getElementById('transportVal').textContent = money(transport);
+      document.getElementById('packingVal').textContent = money(packing);
+      document.getElementById('installationVal').textContent = money(installation);
+      document.getElementById('discountVal').textContent = '- ' + money(extraDiscountValue);
+      document.getElementById('gstVal').textContent = money(gstValue);
+      document.getElementById('grandTotal').textContent = money(grandTotal);
+
+      document.getElementById('printGrossMaterial').textContent = money(grossMaterialTotal);
+      document.getElementById('printRowDiscount').textContent = '- ' + money(rowDiscountTotal);
+      document.getElementById('printSubtotal').textContent = money(materialSubtotal);
+      document.getElementById('printTransport').textContent = money(transport);
+      document.getElementById('printPacking').textContent = money(packing);
+      document.getElementById('printInstallation').textContent = money(installation);
+      document.getElementById('printDiscount').textContent = '- ' + money(extraDiscountValue);
+      document.getElementById('printGst').textContent = money(gstValue);
+      document.getElementById('printGrandTotal').textContent = money(grandTotal);
+      document.getElementById('printAmountDue').textContent = money(grandTotal);
+      document.getElementById('printAmountDueBox').textContent = money(grandTotal);
+
+      syncPrintHeader();
+    }
+
+    function buildInvoiceRows(){
+      const invoiceBody = document.getElementById('invoiceBody');
+      invoiceBody.innerHTML = '';
+      Array.from(tableBody.querySelectorAll('tr')).forEach((row, i) => {
+        const description = row.querySelector('.description').value || '';
+        const qty = row.querySelector('.qty').value || '0';
+        const qtyUnit = row.querySelector('.qtyUnit').value || '';
+        const factorSizeText = row.querySelector('.factorSize').textContent || '-';
+        const factorUnitText = row.querySelector('.factorUnit').textContent || '';
+        const rate = money(Number(row.querySelector('.rate').value || 0));
+        const discount = (row.querySelector('.discount').value || '0') + '%';
+        const discountedRate = row.querySelector('.discountedRate').textContent || '₹0';
+        const perQtyRate = row.querySelector('.perQtyRate').textContent || '₹0';
+        const amount = row.querySelector('.amount').textContent || '₹0';
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${String(i + 1).padStart(2,'0')}</td>
+          <td>${description}</td>
+          <td>${qty}</td>
+          <td>${qtyUnit}</td>
+          <td>${factorSizeText === '-' ? '-' : factorSizeText + ' ' + factorUnitText}</td>
+          <td>${rate}</td>
+          <td>${discount}</td>
+          <td>${discountedRate}</td>
+          <td>${perQtyRate}</td>
+          <td>${amount}</td>
+        `;
+        invoiceBody.appendChild(tr);
+      });
+    }
+
+    function showPreview(){
+      buildInvoiceRows();
+      syncPrintHeader();
+      exportPanel.classList.add('show');
+      exportPanel.scrollIntoView({behavior:'smooth'});
+    }
+
+    function doPrint(){
+      showPreview();
+      setTimeout(() => window.print(), 150);
+    }
+
+    document.getElementById('saveProductBtn').addEventListener('click', saveAdminProduct);
+    document.getElementById('resetAdminBtn').addEventListener('click', resetAdminForm);
+    document.getElementById('loadDemoProductsBtn').addEventListener('click', loadDemoProducts);
+    document.getElementById('addRowBtn').addEventListener('click', () => createRow({}));
+    document.getElementById('addSampleBtn').addEventListener('click', function(){
+      tableBody.innerHTML = '';
+      defaultProducts.slice(0,10).forEach(product => {
+        createRow({
+          description: product.name,
+          selectedProductId: product.id,
+          category: product.category,
+          pricingMode: product.pricingMode,
+          qty: 1,
+          qtyUnit: product.qtyUnit,
+          perUnitSize: product.perUnitSize,
+          sizeUnit: product.sizeUnit,
+          rate: product.rate,
+          discount: product.discount
+        });
+      });
+    });
+    document.getElementById('previewBtn').addEventListener('click', showPreview);
+    document.getElementById('printBtn').addEventListener('click', doPrint);
+    document.getElementById('insidePrintBtn').addEventListener('click', () => window.print());
+    document.getElementById('closePreviewBtn').addEventListener('click', () => exportPanel.classList.remove('show'));
+
+    Array.from(document.querySelectorAll('#transport,#packing,#installation,#gst,#discount,#discountType,#companyName,#clientName,#projectName,#quoteDate,#projectNotes,#signatureName,#templateStyle,#quotePrefix,#companyPhone,#companyEmail')).forEach(el => {
+      el.addEventListener('input', calculate);
+      el.addEventListener('change', calculate);
+    });
+
+    document.getElementById('quotePrefix').addEventListener('input', resetQuoteNo);
+    document.getElementById('quoteDate').addEventListener('change', resetQuoteNo);
+
+    document.getElementById('logoUpload').addEventListener('change', function(e){
+      const file = e.target.files && e.target.files[0];
+      if(!file) return;
+      const reader = new FileReader();
+      reader.onload = function(evt){
+        logoDataUrl = evt.target.result;
+        const img = document.getElementById('logoPreview');
+        img.src = logoDataUrl;
+        img.style.display = 'block';
+        document.getElementById('brandPlaceholder').style.display = 'none';
+        syncPrintHeader();
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('removeLogoBtn').addEventListener('click', function(){
+      logoDataUrl = '';
+      const img = document.getElementById('logoPreview');
+      img.src = '';
+      img.style.display = 'none';
+      document.getElementById('brandPlaceholder').style.display = 'block';
+      document.getElementById('logoUpload').value = '';
+      syncPrintHeader();
+    });
+
+    seedAdminSelects();
+    loadSavedProducts();
+    createRow({
+      description: defaultProducts[0].name,
+      selectedProductId: defaultProducts[0].id,
+      category: defaultProducts[0].category,
+      pricingMode: defaultProducts[0].pricingMode,
+      qty: 8,
+      qtyUnit: defaultProducts[0].qtyUnit,
+      perUnitSize: defaultProducts[0].perUnitSize,
+      sizeUnit: defaultProducts[0].sizeUnit,
+      rate: defaultProducts[0].rate,
+      discount: defaultProducts[0].discount
+    });
+    createRow({
+      description: defaultProducts[2].name,
+      selectedProductId: defaultProducts[2].id,
+      category: defaultProducts[2].category,
+      pricingMode: defaultProducts[2].pricingMode,
+      qty: 2,
+      qtyUnit: defaultProducts[2].qtyUnit,
+      perUnitSize: defaultProducts[2].perUnitSize,
+      sizeUnit: defaultProducts[2].sizeUnit,
+      rate: defaultProducts[2].rate,
+      discount: defaultProducts[2].discount
+    });
+    calculate();
+  </script>
+</body>
+</html>
